@@ -143,61 +143,6 @@
         </div>
       </div>
 
-      <!-- Table -->
-      <div class="table-card">
-        <div class="table-title-bar">
-          <span class="table-title">返修费用明细</span>
-          <el-button type="primary" size="small" text @click="exportUnitCost">导出</el-button>
-        </div>
-        <el-table :data="paginatedUnitCostData" border size="small" :default-sort="{ prop: 'repairCostPerUnit', order: 'descending' }">
-          <el-table-column label="SKU" min-width="200" show-overflow-tooltip sortable prop="product">
-            <template #default="{ row }">{{ row.product }}</template>
-          </el-table-column>
-          <el-table-column prop="repairFactory" label="维修工厂" min-width="100" sortable />
-          <el-table-column prop="zhimiCount" label="客退台数" min-width="100" align="right" sortable>
-            <template #default="{ row }">{{ row.zhimiCount.toLocaleString() }}</template>
-          </el-table-column>
-          <el-table-column label="维修成本" min-width="120" align="right" sortable :sort-method="(a, b) => (a.zhimiMaterialCost + a.zhimiLaborCost) - (b.zhimiMaterialCost + b.zhimiLaborCost)">
-            <template #default="{ row }">
-              <span style="font-weight:600;">{{ formatCurrency(row.zhimiMaterialCost + row.zhimiLaborCost) }}</span>
-            </template>
-          </el-table-column>
-          <el-table-column prop="zhimiMaterialCost" label="材料费" min-width="120" align="right" sortable>
-            <template #default="{ row }">{{ formatCurrency(row.zhimiMaterialCost) }}</template>
-          </el-table-column>
-          <el-table-column prop="zhimiLaborCost" label="工时费" min-width="120" align="right" sortable>
-            <template #default="{ row }">{{ formatCurrency(row.zhimiLaborCost) }}</template>
-          </el-table-column>
-          <el-table-column prop="repairCostPerUnit" label="单台维修成本" min-width="120" align="right" sortable>
-            <template #default="{ row }">
-              <span style="font-weight:600;color:#e6a23c;">{{ row.repairCostPerUnit.toFixed(2) }}</span>
-            </template>
-          </el-table-column>
-          <el-table-column prop="bomCost" label="未税BOM成本" min-width="120" align="right" sortable>
-            <template #default="{ row }">{{ row.bomCost.toFixed(2) }}</template>
-          </el-table-column>
-          <el-table-column prop="repairCostRatio" label="维修成本占BOM比" min-width="140" align="center" sortable>
-            <template #default="{ row }">
-              <el-tag :type="getRatioTagType(row.repairCostRatioNum)" size="small">{{ row.repairCostRatio }}</el-tag>
-            </template>
-          </el-table-column>
-        </el-table>
-        <div class="pagination-row">
-          <el-pagination
-            v-model:current-page="unitCostPage"
-            :page-size="unitCostPageSize"
-            :total="filteredUnitCostData.length"
-            layout="total, prev, pager, next"
-            small
-          />
-        </div>
-      </div>
-    </div>
-
-    <!-- ================================================================== -->
-    <!--  Section 2: 返修费用汇总                                             -->
-    <!-- ================================================================== -->
-    <div class="section-block">
       <!-- Table: 返修费用汇总 -->
       <div class="table-card">
         <div class="table-title-bar">
@@ -245,6 +190,56 @@
             </el-table-column>
           </el-table-column>
         </el-table>
+      </div>
+
+      <!-- Table: 返修费用明细 -->
+      <div class="table-card">
+        <div class="table-title-bar">
+          <span class="table-title">返修费用明细</span>
+          <el-button type="primary" size="small" text @click="exportUnitCost">导出</el-button>
+        </div>
+        <el-table :data="paginatedUnitCostData" border size="small" :default-sort="{ prop: 'repairCostPerUnit', order: 'descending' }">
+          <el-table-column label="SKU" min-width="200" show-overflow-tooltip sortable prop="product">
+            <template #default="{ row }">{{ row.product }}</template>
+          </el-table-column>
+          <el-table-column prop="repairFactory" label="维修工厂" min-width="100" sortable />
+          <el-table-column prop="zhimiCount" label="客退台数" min-width="100" align="right" sortable>
+            <template #default="{ row }">{{ row.zhimiCount.toLocaleString() }}</template>
+          </el-table-column>
+          <el-table-column label="维修成本" min-width="120" align="right" sortable :sort-method="(a, b) => (a.zhimiMaterialCost + a.zhimiLaborCost) - (b.zhimiMaterialCost + b.zhimiLaborCost)">
+            <template #default="{ row }">
+              <span style="font-weight:600;">{{ formatCurrency(row.zhimiMaterialCost + row.zhimiLaborCost) }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="zhimiMaterialCost" label="材料费" min-width="120" align="right" sortable>
+            <template #default="{ row }">{{ formatCurrency(row.zhimiMaterialCost) }}</template>
+          </el-table-column>
+          <el-table-column prop="zhimiLaborCost" label="工时费" min-width="120" align="right" sortable>
+            <template #default="{ row }">{{ formatCurrency(row.zhimiLaborCost) }}</template>
+          </el-table-column>
+          <el-table-column prop="repairCostPerUnit" label="单台维修成本" min-width="120" align="right" sortable>
+            <template #default="{ row }">
+              <span style="font-weight:600;color:#e6a23c;">{{ row.repairCostPerUnit.toFixed(2) }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="bomCost" label="未税BOM成本" min-width="120" align="right" sortable>
+            <template #default="{ row }">{{ row.bomCost.toFixed(2) }}</template>
+          </el-table-column>
+          <el-table-column prop="repairCostRatio" label="维修成本占BOM比" min-width="140" align="center" sortable>
+            <template #default="{ row }">
+              <el-tag :type="getRatioTagType(row.repairCostRatioNum)" size="small">{{ row.repairCostRatio }}</el-tag>
+            </template>
+          </el-table-column>
+        </el-table>
+        <div class="pagination-row">
+          <el-pagination
+            v-model:current-page="unitCostPage"
+            :page-size="unitCostPageSize"
+            :total="filteredUnitCostData.length"
+            layout="total, prev, pager, next"
+            small
+          />
+        </div>
       </div>
     </div>
 
