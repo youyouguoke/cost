@@ -56,61 +56,7 @@
     </div>
 
     <!-- ================================================================== -->
-    <!--  Section 1: 返修费用汇总                                             -->
-    <!-- ================================================================== -->
-    <div class="section-block">
-      <!-- Table: 返修费用汇总 -->
-      <div class="table-card">
-        <div class="table-title-bar">
-          <span class="table-title">返修费用汇总</span>
-          <el-button type="primary" size="small" text @click="exportExpenseSummary">导出</el-button>
-        </div>
-        <el-table :data="expensePivotRows" border size="small" :row-class-name="expenseRowClass">
-          <el-table-column prop="label" label="费用类型" min-width="110" fixed />
-          <el-table-column v-for="col in expenseColumns" :key="col.key" :label="col.label" align="center">
-            <template #header>
-              <span class="year-col-header" @click="toggleExpenseYear(col.year)">
-                {{ col.label }}
-                <span class="year-toggle-icon">{{ col.expanded ? '−' : '+' }}</span>
-              </span>
-            </template>
-            <el-table-column
-              v-for="child in col.children"
-              :key="child.key"
-              :prop="child.key"
-              :label="child.label"
-              min-width="95"
-              align="right"
-            >
-              <template #default="{ row }">{{ fmtNum(row[child.key]) }}</template>
-            </el-table-column>
-          </el-table-column>
-        </el-table>
-      </div>
-
-      <!-- Table: 返修费比统计 -->
-      <div class="table-card">
-        <div class="table-title-bar">
-          <span class="table-title">返修费比统计</span>
-        </div>
-        <el-table :data="ratioTableRows" border size="small">
-          <el-table-column prop="monthLabel" label="月份" min-width="70" fixed align="center" />
-          <el-table-column v-for="cat in ratioCategories" :key="cat" :label="cat" align="center">
-            <el-table-column v-for="y in ratioYears" :key="y" :label="y + '年'" align="center">
-              <el-table-column :prop="`c_${cat}_${y}_fee`" label="费用" min-width="90" align="right">
-                <template #default="{ row }">{{ fmtNum(row[`c_${cat}_${y}_fee`]) }}</template>
-              </el-table-column>
-              <el-table-column :prop="`c_${cat}_${y}_ratio`" label="费比" min-width="72" align="right">
-                <template #default="{ row }">{{ (row[`c_${cat}_${y}_ratio`] || 0).toFixed(1) }}%</template>
-              </el-table-column>
-            </el-table-column>
-          </el-table-column>
-        </el-table>
-      </div>
-    </div>
-
-    <!-- ================================================================== -->
-    <!--  Section 2: 返修费用统计                                             -->
+    <!--  Section 1: 返修费用统计                                             -->
     <!-- ================================================================== -->
     <div class="section-block">
       <div class="section-label">返修费用统计</div>
@@ -245,6 +191,60 @@
             small
           />
         </div>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!--  Section 2: 返修费用汇总                                             -->
+    <!-- ================================================================== -->
+    <div class="section-block">
+      <!-- Table: 返修费用汇总 -->
+      <div class="table-card">
+        <div class="table-title-bar">
+          <span class="table-title">返修费用汇总</span>
+          <el-button type="primary" size="small" text @click="exportExpenseSummary">导出</el-button>
+        </div>
+        <el-table :data="expensePivotRows" border size="small" :row-class-name="expenseRowClass">
+          <el-table-column prop="label" label="费用类型" min-width="110" fixed />
+          <el-table-column v-for="col in expenseColumns" :key="col.key" :label="col.label" align="center">
+            <template #header>
+              <span class="year-col-header" @click="toggleExpenseYear(col.year)">
+                {{ col.label }}
+                <span class="year-toggle-icon">{{ col.expanded ? '−' : '+' }}</span>
+              </span>
+            </template>
+            <el-table-column
+              v-for="child in col.children"
+              :key="child.key"
+              :prop="child.key"
+              :label="child.label"
+              min-width="95"
+              align="right"
+            >
+              <template #default="{ row }">{{ fmtNum(row[child.key]) }}</template>
+            </el-table-column>
+          </el-table-column>
+        </el-table>
+      </div>
+
+      <!-- Table: 返修费比统计 -->
+      <div class="table-card">
+        <div class="table-title-bar">
+          <span class="table-title">返修费比统计</span>
+        </div>
+        <el-table :data="ratioTableRows" border size="small">
+          <el-table-column prop="monthLabel" label="月份" min-width="70" fixed align="center" />
+          <el-table-column v-for="cat in ratioCategories" :key="cat" :label="cat" align="center">
+            <el-table-column v-for="y in ratioYears" :key="y" :label="y + '年'" align="center">
+              <el-table-column :prop="`c_${cat}_${y}_fee`" label="费用" min-width="90" align="right">
+                <template #default="{ row }">{{ fmtNum(row[`c_${cat}_${y}_fee`]) }}</template>
+              </el-table-column>
+              <el-table-column :prop="`c_${cat}_${y}_ratio`" label="费比" min-width="72" align="right">
+                <template #default="{ row }">{{ (row[`c_${cat}_${y}_ratio`] || 0).toFixed(1) }}%</template>
+              </el-table-column>
+            </el-table-column>
+          </el-table-column>
+        </el-table>
       </div>
     </div>
 
