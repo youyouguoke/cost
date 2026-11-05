@@ -817,7 +817,7 @@ const handleFileChange = (file) => {
 // 下载模板处理
 const downloadTemplate = () => {
   const link = document.createElement('a')
-  link.href = '/src/template/退货清单导入模板.xlsx'
+  link.href = `${import.meta.env.BASE_URL}template/退货清单导入模板.xlsx`
   link.download = '退货清单导入模板.xlsx'
   document.body.appendChild(link)
   link.click()
